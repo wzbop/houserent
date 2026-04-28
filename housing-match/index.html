@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Housing Match NYC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/layout.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./scripts/state.js" defer></script>
+  <script src="./scripts/config.js" defer></script>
+  <script src="./scripts/utils.js" defer></script>
+  <script src="./scripts/backend.js" defer></script>
+  <script src="./scripts/upload.js" defer></script>
+  <script src="./scripts/forms/student.js" defer></script>
+  <script src="./scripts/forms/landlord.js" defer></script>
+  <script src="./scripts/auth.js" defer></script>
+  <script src="./scripts/navigation.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Primary">
+    <button class="logo" type="button" data-go="home">Housing<span>Match</span> NYC</button>
+    <div class="nav-r">
+      <button class="nav-link" type="button" data-go="students">For Students</button>
+      <button class="nav-link" type="button" data-go="landlords">For Landlords</button>
+      <div id="nav-auth-slot" class="nav-auth-slot"></div>
+      <button class="nav-cta" type="button" data-go="students">Find Housing -&gt;</button>
+    </div>
+  </nav>
+  <div id="site-mode-banner" class="site-mode-banner" hidden></div>
+
+  <main>
+    <section id="page-home" class="page active">
+      <section class="hero">
+        <div class="eyebrow">&#10022; Trusted NYC Housing Service</div>
+        <h1>The <em>smarter</em> way to find student housing in New York</h1>
+        <p>We connect pre-screened students and interns with verified furnished housing. No endless listings. No guesswork. Just matches you can trust.</p>
+        <div class="hero-btns">
+          <button class="btn-p" type="button" data-go="students">Find My Housing Match</button>
+          <button class="btn-s" type="button" data-go="landlords">List My Property</button>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Highlights">
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Pre-screened students</div></div>
+        <div class="stat"><div class="stat-n">Verified</div><div class="stat-l">Landlords &amp; units only</div></div>
+        <div class="stat"><div class="stat-n">Fast</div><div class="stat-l">Curated matching</div></div>
+        <div class="stat"><div class="stat-n">Zero</div><div class="stat-l">Public listings to browse</div></div>
+      </section>
+
+      <section class="split">
+        <article class="sc">
+          <div class="sc-tag tag-s">&#10022; For Students &amp; Interns</div>
+          <h2>Stop searching. Start living.</h2>
+          <p>Tell us what you need - we find verified furnished housing that fits your budget, neighborhood, and move-in date.</p>
+          <ul class="cl">
+            <li><span class="ck">&#10003;</span>Share your budget, date &amp; preferred areas</li>
+            <li><span class="ck">&#10003;</span>We match you with verified furnished options</li>
+            <li><span class="ck">&#10003;</span>No browsing. No shopping. Just tailored matches.</li>
+            <li><span class="ck">&#10003;</span>All info kept strictly confidential</li>
+          </ul>
+          <button class="btn-p" type="button" data-go="students">Start Your Housing Request</button>
+        </article>
+        <article class="sc">
+          <div class="sc-tag tag-l">&#10022; For Landlords &amp; Property Managers</div>
+          <h2>Fill vacancies with vetted tenants.</h2>
+          <p>We connect your furnished units with pre-screened students and interns - no marketplace, no public listings, no hassle.</p>
+          <ul class="cl">
+            <li><span class="ck">&#10003;</span>Submit your property details &amp; photos once</li>
+            <li><span class="ck">&#10003;</span>We match verified, ready-to-move tenants</li>
+            <li><span class="ck">&#10003;</span>Personal relationship with our matching team</li>
+            <li><span class="ck">&#10003;</span>Short-term &amp; long-term options welcome</li>
+          </ul>
+          <button class="btn-s" type="button" data-go="landlords">Submit Your Property</button>
+        </article>
+      </section>
+
+      <section class="how">
+        <h2>How Housing Match Works</h2>
+        <p class="sub">Three simple steps to your perfect match</p>
+        <div class="steps">
+          <article class="step"><div class="step-n">01</div><h3>Tell us your needs</h3><p>Students submit housing preferences. Landlords submit property details and photos. One simple form.</p></article>
+          <article class="step"><div class="step-n">02</div><h3>We verify everything</h3><p>Our team vets all students, interns, and properties to ensure trust and quality on both sides.</p></article>
+          <article class="step"><div class="step-n">03</div><h3>We make the match</h3><p>We connect you with qualified matches based on your specific requirements and timeline.</p></article>
+        </div>
+      </section>
+
+      <section class="trust">
+        <article class="tc"><div class="ti">&#128274;</div><h3>Pre-screened on both sides</h3><p>Every student and every property is verified before any match is made. No surprises for anyone.</p></article>
+        <article class="tc"><div class="ti">&#129309;</div><h3>Human-led matching</h3><p>Our team personally reviews and connects each match - not an algorithm. You're never just a number.</p></article>
+        <article class="tc"><div class="ti">&#128509;</div><h3>NYC-focused expertise</h3><p>We know every neighborhood, borough, and rental nuance. Deep local knowledge in every match.</p></article>
+      </section>
+
+      <footer class="site-footer">
+        <div class="footer-brand-block">
+          <div class="fb">Housing<span>Match</span> NYC</div>
+          <p>Trusted student housing matching in New York City. Connecting pre-screened students with verified landlords since 2024.</p>
+        </div>
+        <div class="footer-col">
+          <h4>For Students</h4>
+          <button class="footer-button" type="button" data-go="students">Request Housing Match</button>
+          <button class="footer-button" type="button" data-go="home">How It Works</button>
+        </div>
+        <div class="footer-col">
+          <h4>For Landlords</h4>
+          <button class="footer-button" type="button" data-go="landlords">Submit Property</button>
+          <a class="footer-link" href="mailto:landlord@housingmatchnyc.com">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a class="footer-link" href="mailto:info@housingmatchnyc.com">General Inquiries</a>
+          <p class="footer-copy">Staff tools are role-gated and loaded only after authorized sign-in.</p>
+        </div>
+      </footer>
+      <div class="fb2"><p>&copy; 2024 Housing Match NYC. All rights reserved.</p><p>Built for students, trusted by landlords.</p></div>
+    </section>
+
+    <section id="page-students" class="page">
+      <div class="fp">
+        <div class="fph">
+          <button class="back" type="button" data-go="home">&larr; Back to home</button>
+          <h1>Request Your Housing Match</h1>
+          <p>Tell us what you need and we'll connect you with verified furnished properties. No browsing. No guesswork.</p>
+        </div>
+        <div class="fb-grid">
+          <div class="bpill"><span class="dot"></span>Pre-screened properties only</div>
+          <div class="bpill"><span class="dot"></span>Personal team support</div>
+          <div class="bpill"><span class="dot"></span>No browsing required</div>
+          <div class="bpill"><span class="dot"></span>Fully confidential</div>
+        </div>
+        <section class="fc2">
+          <h3>Your Housing Needs</h3>
+          <p class="sub">Fill out the details below and we'll find your perfect match.</p>
+          <div class="fr">
+            <div class="fg"><label for="s-name">Full Name <span class="req">*</span></label><input type="text" id="s-name" placeholder="Jane Smith"></div>
+            <div class="fg"><label for="s-email">Email <span class="req">*</span></label><input type="email" id="s-email" placeholder="jane@university.edu"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="s-phone">Phone Number <span class="req">*</span></label><input type="tel" id="s-phone" placeholder="+1 (212) 555-0100"></div>
+            <div class="fg"><label for="s-budget">Monthly Budget <span class="req">*</span></label><input type="text" id="s-budget" placeholder="e.g. $2,000 - $2,800/mo"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="s-date">Move-in Date <span class="req">*</span></label><input type="date" id="s-date"></div>
+            <div class="fg"><label for="s-school">University or Employer <span class="req">*</span></label><input type="text" id="s-school" placeholder="e.g. NYU, Columbia, Goldman Sachs"></div>
+          </div>
+          <div class="fg"><label for="s-areas">Preferred Neighborhoods <span class="req">*</span></label><input type="text" id="s-areas" placeholder="e.g. Williamsburg, Chelsea, Astoria, UES"></div>
+          <div class="fr">
+            <div class="fg">
+              <label for="s-lease">Lease Duration Preference</label>
+              <select id="s-lease">
+                <option value="">Select preference</option>
+                <option>Short-term (3-6 months)</option>
+                <option>Semester (4-5 months)</option>
+                <option>Long-term (12+ months)</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="s-room">Room Type</label>
+              <select id="s-room">
+                <option value="">Select type</option>
+                <option>Private room (shared apartment)</option>
+                <option>Studio</option>
+                <option>1 Bedroom</option>
+                <option>Shared room (with roommate)</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label for="s-notes">Anything else we should know?</label><textarea id="s-notes" placeholder="Roommates, accessibility needs, pets, must-haves, dietary preferences for roommate matching, etc."></textarea></div>
+          <div class="fnote">&#128274; Your information is kept strictly confidential and used only to find your perfect housing match.</div>
+          <button id="student-submit" class="fsub" type="button">Submit Housing Request -&gt;</button>
+        </section>
+        <section class="wn">
+          <h3>What Happens Next?</h3>
+          <div class="ns-list">
+            <article class="ns"><div class="nn">1</div><div><h4>You submit</h4><p>Complete the housing request form above.</p></div></article>
+            <article class="ns"><div class="nn">2</div><div><h4>We review</h4><p>Our team reviews your request within 1-2 business days.</p></div></article>
+            <article class="ns"><div class="nn">3</div><div><h4>We match</h4><p>We find properties that fit your budget, timeline, and neighborhoods.</p></div></article>
+            <article class="ns"><div class="nn">4</div><div><h4>You connect</h4><p>We introduce you to property managers and facilitate introductions directly.</p></div></article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-landlords" class="page">
+      <div class="fp">
+        <div class="fph">
+          <button class="back" type="button" data-go="home">&larr; Back to home</button>
+          <h1>Submit Your Property</h1>
+          <p>Fill vacant furnished units with pre-screened students and interns. No marketplace. No public listings. Just verified matches.</p>
+        </div>
+        <div class="fb-grid">
+          <div class="bpill"><span class="dot"></span>Pre-screened tenants only</div>
+          <div class="bpill"><span class="dot"></span>Fast leasing process</div>
+          <div class="bpill"><span class="dot"></span>Trusted intermediary</div>
+          <div class="bpill"><span class="dot"></span>Short &amp; long-term options</div>
+        </div>
+        <section class="fc2">
+          <h3>Your Property Details</h3>
+          <p class="sub">Provide full details and photos - we'll connect you with qualified tenants.</p>
+
+          <div class="photo-callout">
+            <span class="photo-callout-icon">&#128248;</span>
+            <div>
+              <p class="photo-callout-title">Property photos help you get matched faster</p>
+              <p class="photo-callout-text">Listings with photos receive 3x more inquiries. Upload up to 10 images.</p>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label for="l-photos">Property Photos <span class="req">*</span></label>
+            <div class="photo-zone" id="drop-zone">
+              <input type="file" id="l-photos" accept="image/*" multiple>
+              <div class="pz-icon">&#127968;</div>
+              <h4>Drop photos here or click to upload</h4>
+              <p>JPG, PNG, WEBP | Up to 10 photos | Max 5MB each</p>
+            </div>
+            <div id="photo-previews" class="photo-previews"></div>
+            <p id="photo-count" class="photo-count"></p>
+          </div>
+
+          <div class="fr">
+            <div class="fg"><label for="l-name">Contact Name <span class="req">*</span></label><input type="text" id="l-name" placeholder="John Doe"></div>
+            <div class="fg"><label for="l-email">Email <span class="req">*</span></label><input type="email" id="l-email" placeholder="john@propertyco.com"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="l-phone">Phone Number <span class="req">*</span></label><input type="tel" id="l-phone" placeholder="+1 (212) 555-0200"></div>
+            <div class="fg"><label for="l-company">Company / Organization</label><input type="text" id="l-company" placeholder="Optional"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="l-area">Neighborhood / Area <span class="req">*</span></label><input type="text" id="l-area" placeholder="e.g. Upper West Side"></div>
+            <div class="fg"><label for="l-address">Street Address <span class="req">*</span></label><input type="text" id="l-address" placeholder="123 W 72nd St, New York, NY"></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label for="l-rent">Monthly Rent <span class="req">*</span></label><input type="text" id="l-rent" placeholder="e.g. $3,200/mo"></div>
+            <div class="fg"><label for="l-avail">Available From <span class="req">*</span></label><input type="date" id="l-avail"></div>
+          </div>
+          <div class="fr">
+            <div class="fg">
+              <label for="l-lease">Lease Type <span class="req">*</span></label>
+              <select id="l-lease">
+                <option value="">Select lease type</option>
+                <option>Short-term (less than 1 year)</option>
+                <option>Long-term (1+ years)</option>
+                <option>Flexible</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="l-furnish">Furnishing Status <span class="req">*</span></label>
+              <select id="l-furnish">
+                <option value="">Select status</option>
+                <option>Fully Furnished</option>
+                <option>Partially Furnished</option>
+                <option>Unfurnished</option>
+              </select>
+            </div>
+          </div>
+          <div class="fr">
+            <div class="fg">
+              <label for="l-type">Property Type</label>
+              <select id="l-type">
+                <option value="">Select type</option>
+                <option>Entire Apartment</option>
+                <option>Private Room</option>
+                <option>Studio</option>
+                <option>Condo</option>
+                <option>Townhouse</option>
+                <option>Co-living Space</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="l-beds">Number of Bedrooms</label>
+              <select id="l-beds">
+                <option value="">Select</option>
+                <option>Studio</option>
+                <option>1 Bedroom</option>
+                <option>2 Bedrooms</option>
+                <option>3 Bedrooms</option>
+                <option>4+ Bedrooms</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label for="l-amenities">Amenities &amp; Features</label><input type="text" id="l-amenities" placeholder="e.g. In-unit laundry, gym, rooftop, doorman, pets ok, WiFi included"></div>
+          <div class="fg"><label for="l-notes">Additional Notes</label><textarea id="l-notes" placeholder="Any other info: floor, building rules, proximity to subway, utilities included, etc."></textarea></div>
+          <div class="fnote">&#128274; Your information will be used to match pre-screened student and intern tenants to your property.</div>
+          <button id="landlord-submit" class="fsub" type="button">Submit Property -&gt;</button>
+        </section>
+        <section class="wn">
+          <h3>What Happens Next?</h3>
+          <div class="ns-list">
+            <article class="ns"><div class="nn">1</div><div><h4>Submit property</h4><p>Complete the form with photos and details above.</p></div></article>
+            <article class="ns"><div class="nn">2</div><div><h4>We verify</h4><p>Our team reviews your property and confirms all details are accurate.</p></div></article>
+            <article class="ns"><div class="nn">3</div><div><h4>We search</h4><p>We find pre-screened students and interns that match your property.</p></div></article>
+            <article class="ns"><div class="nn">4</div><div><h4>Introductions made</h4><p>We facilitate connections between you and the most qualified tenants.</p></div></article>
+          </div>
+          <p class="landlord-contact-note">Have questions? Contact <a class="inline-link" href="mailto:landlord@housingmatchnyc.com">landlord@housingmatchnyc.com</a></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-login" class="page">
+      <div class="login-wrap">
+        <div class="login-box">
+          <div class="lock-icon">&#128274;</div>
+          <h2>Staff Sign In</h2>
+          <p id="auth-mode-copy" class="sub">Only authenticated users with the <code class="inline-code">admin</code> role can load the admin workspace.</p>
+          <div id="login-notice" class="auth-notice" hidden></div>
+          <div id="login-err" class="login-err"></div>
+          <div id="admin-email-row" class="fg" hidden>
+            <label for="admin-email">Staff Email</label>
+            <input type="email" id="admin-email" placeholder="staff@housingmatchnyc.com">
+          </div>
+          <div class="fg">
+            <label for="admin-pw">Staff Password</label>
+            <input type="password" id="admin-pw" placeholder="Enter authorized staff credentials">
+          </div>
+          <button id="login-submit" class="fsub login-submit" type="button">Sign In -&gt;</button>
+          <p id="security-note" class="security-note">Frontend role checks only control rendering. Production admin actions must still be authenticated and authorized on the backend.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-admin" class="page">
+      <div class="admin-loading" id="admin-loading">Admin workspace loads only after an authorized <code class="inline-code">admin</code> session is present.</div>
+    </section>
+  </main>
+
+  <div class="success-wrap" id="success-wrap">
+    <div class="success-box">
+      <div class="s-icon">&#10003;</div>
+      <h2 id="s-title">Submitted!</h2>
+      <p id="s-msg">Our team will review and reach out within 1-2 business days.</p>
+      <button id="success-close" class="btn-p btn-block" type="button">Back to Home</button>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lb-inner">
+      <button class="lb-close" type="button" data-action="close-lightbox">&#10005;</button>
+      <img id="lb-img" src="" alt="Property photo">
+    </div>
+  </div>
+</body>
+</html>
